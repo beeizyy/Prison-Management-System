@@ -1,0 +1,61 @@
+﻿@page "/transfer_records/create"
+@using Microsoft.EntityFrameworkCore
+@using DataAccess
+@inject IDbContextFactory<SengWeb.Data.SengWebContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Create</PageTitle>
+
+<h1>Create</h1>
+
+<h2>TRANSFER_RECORDS</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <EditForm method="post" Model="TRANSFER_RECORDS" OnValidSubmit="AddTRANSFER_RECORDS" FormName="create" Enhance>
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert" />
+            <div class="mb-3">
+                <label for="transfer_type" class="form-label">Transfer_Type:</label>
+                <InputText id="transfer_type" @bind-Value="TRANSFER_RECORDS.Transfer_Type" class="form-control" />
+                <ValidationMessage For="() => TRANSFER_RECORDS.Transfer_Type" class="text-danger" />
+            </div>
+            <div class="mb-3">
+                <label for="transfer_date" class="form-label">Transfer_Date:</label>
+                <InputDate id="transfer_date" @bind-Value="TRANSFER_RECORDS.Transfer_Date" class="form-control" />
+                <ValidationMessage For="() => TRANSFER_RECORDS.Transfer_Date" class="text-danger" />
+            </div>
+            <div class="mb-3">
+                <label for="inmate_id" class="form-label">Inmate_ID:</label>
+                <InputNumber id="inmate_id" @bind-Value="TRANSFER_RECORDS.Inmate_ID" class="form-control" />
+                <ValidationMessage For="() => TRANSFER_RECORDS.Inmate_ID" class="text-danger" />
+            </div>
+            <div class="mb-3">
+                <label for="target_cell_id" class="form-label">Target_Cell_ID:</label>
+                <InputNumber id="target_cell_id" @bind-Value="TRANSFER_RECORDS.Target_Cell_ID" class="form-control" />
+                <ValidationMessage For="() => TRANSFER_RECORDS.Target_Cell_ID" class="text-danger" />
+            </div>
+            <button type="submit" class="btn btn-primary">Create</button>
+        </EditForm>
+    </div>
+</div>
+
+<div>
+    <a href="/transfer_records">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    private TRANSFER_RECORDS TRANSFER_RECORDS { get; set; } = default!;
+
+    protected override void OnInitialized() => TRANSFER_RECORDS ??= new();
+
+    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task AddTRANSFER_RECORDS()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.TRANSFER_RECORDS.Add(TRANSFER_RECORDS);
+        await context.SaveChangesAsync();
+        NavigationManager.NavigateTo("/transfer_records");
+    }
+}

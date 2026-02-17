@@ -1,0 +1,114 @@
+﻿@page "/cells/create"
+@using Microsoft.EntityFrameworkCore
+@using SengWeb.Data
+@using DataAccess
+@* .NET 8 Form güvenliği ve etkileşim için gerekli olan satır: *@
+@rendermode InteractiveServer
+
+@inject IDbContextFactory<SengWebContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Yeni Hücre Ekle</PageTitle>
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">🏢 Yeni Hücre Oluştur</h3>
+        </div>
+        <div class="card-body">
+            <EditForm Model="CELL" OnValidSubmit="AddCELL" FormName="CreateCellForm">
+                @* Güvenlik hatasını (Antiforgery) önleyen kritik etiket: *@
+                <AntiforgeryToken />
+
+                <DataAnnotationsValidator />
+                <ValidationSummary class="text-danger" />
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="cellnumber" class="form-label fw-bold">Hücre Numarası:</label>
+                        <InputText id="cellnumber" @bind-Value="CELL.Cell_Number" class="form-control" placeholder="Örn: A-105" />
+                        <ValidationMessage For="() => CELL.Cell_Number" class="text-danger" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="blockname" class="form-label fw-bold">Blok Adı:</label>
+                        <InputText id="blockname" @bind-Value="CELL.Block_Name" class="form-control" placeholder="Örn: A Blok" />
+                        <ValidationMessage For="() => CELL.Block_Name" class="text-danger" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="capacity" class="form-label fw-bold">Kapasite:</label>
+                        <InputNumber id="capacity" @bind-Value="CELL.Capacity" class="form-control" />
+                        <ValidationMessage For="() => CELL.Capacity" class="text-danger" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="securitylevel" class="form-label fw-bold">Güvenlik Seviyesi:</label>
+                        <InputText id="securitylevel" @bind-Value="CELL.Security_Level" class="form-control" placeholder="Düşük/Orta/Yüksek" />
+                        <ValidationMessage For="() => CELL.Security_Level" class="text-danger" />
+                    </div>
+
+                    <div class="col-md-12 mb-4">
+                        <label class="form-label fw-bold text-primary">👮 Sorumlu Personel Seçimi:</label>
+                        <InputSelect @bind-Value="CELL.Staff_ID" class="form-select border-primary">
+                            <option value="0">-- Listeden Bir Personel Seçiniz --</option>
+                            @if (StaffList != null)
+                            {
+                                foreach (var staff in StaffList)
+                                {
+                                    <option value="@staff.Staff_ID">@staff.Full_Name (@staff.Role)</option>
+                                }
+                            }
+                        </InputSelect>
+                        <small class="text-muted">Hücrenin bağlı olduğu personeli seçmek zorunludur.</small>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success px-5">💾 Kaydet</button>
+                    <a href="/cells" class="btn btn-secondary px-4">❌ İptal</a>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    private CELL CELL { get; set; } = new();
+
+    private List<STAFF> StaffList = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Sayfa açıldığında personelleri veritabanından çekiyoruz
+        using var context = DbFactory.CreateDbContext();
+        StaffList = await context.STAFF.ToListAsync();
+
+        // Form nesnesini başlatıyoruz
+        if (CELL == null) CELL = new();
+    }
+
+    private async Task AddCELL()
+    {
+        // Basit bir güvenlik kontrolü: Personel seçilmemişse durdur
+        if (CELL.Staff_ID <= 0)
+        {
+            // İstersen buraya bir uyarı mesajı ekleyebilirsin
+            return;
+        }
+
+        try
+        {
+            using var context = DbFactory.CreateDbContext();
+            context.CELL.Add(CELL);
+            await context.SaveChangesAsync();
+            NavigationManager.NavigateTo("/cells");
+        }
+        catch (Exception ex)
+        {
+            // Hata olursa konsola yazdır
+            Console.WriteLine("Hücre ekleme hatası: " + ex.Message);
+        }
+    }
+}

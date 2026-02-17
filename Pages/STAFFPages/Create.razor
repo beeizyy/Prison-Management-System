@@ -1,0 +1,57 @@
+﻿@page "/staff/create"
+@using Microsoft.EntityFrameworkCore
+@using DataAccess
+@inject IDbContextFactory<SengWeb.Data.SengWebContext> DbFactory
+@inject NavigationManager NavigationManager
+
+
+<PageTitle>Create</PageTitle>
+
+<h1>Create</h1>
+
+<h2>STAFF</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <EditForm method="post" Model="STAFF" OnValidSubmit="AddSTAFF" FormName="create" Enhance>
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert"/>
+            <div class="mb-3">
+                <label for="full_name" class="form-label">Full_Name:</label> 
+                <InputText id="full_name" @bind-Value="STAFF.Full_Name" class="form-control" /> 
+                <ValidationMessage For="() => STAFF.Full_Name" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="role" class="form-label">Role:</label> 
+                <InputText id="role" @bind-Value="STAFF.Role" class="form-control" /> 
+                <ValidationMessage For="() => STAFF.Role" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="hire_date" class="form-label">Hire_Date:</label> 
+                <InputDate id="hire_date" @bind-Value="STAFF.Hire_Date" class="form-control" /> 
+                <ValidationMessage For="() => STAFF.Hire_Date" class="text-danger" /> 
+            </div>        
+            <button type="submit" class="btn btn-primary">Create</button>
+        </EditForm>
+    </div>
+</div>
+
+<div>
+    <a href="/staff">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    private STAFF STAFF { get; set; } = default!;
+
+    protected override void OnInitialized() => STAFF ??= new();
+
+    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task AddSTAFF()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.STAFF.Add(STAFF);
+        await context.SaveChangesAsync();
+        NavigationManager.NavigateTo("/staff");
+    }
+}

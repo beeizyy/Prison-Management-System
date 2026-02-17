@@ -1,0 +1,267 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="PrisonManagementDataBaseModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="CELL">
+    <Key>
+      <PropertyRef Name="Cell_ID" />
+    </Key>
+    <Property Name="Cell_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Cell_Number" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Block_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Capacity" Type="Int32" Nullable="false" />
+    <Property Name="Security_Level" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Staff_ID" Type="Int32" />
+    <NavigationProperty Name="STAFF" Relationship="Self.FK__CELL__Staff_ID__4E88ABD4" FromRole="CELL" ToRole="STAFF" />
+    <NavigationProperty Name="INMATEs" Relationship="Self.FK__INMATE__Cell_ID__5165187F" FromRole="CELL" ToRole="INMATE" />
+    <NavigationProperty Name="TRANSFER_RECORDS" Relationship="Self.FK__TRANSFER___Targe__5AEE82B9" FromRole="CELL" ToRole="TRANSFER_RECORDS" />
+  </EntityType>
+  <EntityType Name="DAVALAR">
+    <Key>
+      <PropertyRef Name="Case_ID" />
+    </Key>
+    <Property Name="Case_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Crime_Type" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Sentence_Length" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Court_Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Court_Date" Type="DateTime" Precision="0" />
+    <Property Name="Case_Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Inmate_ID" Type="Int32" />
+    <NavigationProperty Name="INMATE" Relationship="Self.FK__DAVALAR__Inmate___571DF1D5" FromRole="DAVALAR" ToRole="INMATE" />
+  </EntityType>
+  <EntityType Name="DISIPLIN_RECORDS">
+    <Key>
+      <PropertyRef Name="Record_ID" />
+    </Key>
+    <Property Name="Record_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Violation_Type" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Violation_Date" Type="DateTime" Precision="3" />
+    <Property Name="Sanction" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="Location" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Inmate_ID" Type="Int32" />
+    <NavigationProperty Name="INMATE" Relationship="Self.FK__DISIPLIN___Inmat__5441852A" FromRole="DISIPLIN_RECORDS" ToRole="INMATE" />
+  </EntityType>
+  <EntityType Name="EQUIPMENT">
+    <Key>
+      <PropertyRef Name="Equipment_ID" />
+    </Key>
+    <Property Name="Equipment_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Item_Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Staff_ID" Type="Int32" />
+    <NavigationProperty Name="STAFF" Relationship="Self.FK__EQUIPMENT__Staff__6383C8BA" FromRole="EQUIPMENT" ToRole="STAFF" />
+  </EntityType>
+  <EntityType Name="INMATE">
+    <Key>
+      <PropertyRef Name="Inmate_ID" />
+    </Key>
+    <Property Name="Inmate_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Full_Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Date_of_Birth" Type="DateTime" Precision="0" />
+    <Property Name="Admission_Date" Type="DateTime" Precision="0" />
+    <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Security_Level" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Age" Type="Int32" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="Cell_ID" Type="Int32" />
+    <NavigationProperty Name="CELL" Relationship="Self.FK__INMATE__Cell_ID__5165187F" FromRole="INMATE" ToRole="CELL" />
+    <NavigationProperty Name="DAVALARs" Relationship="Self.FK__DAVALAR__Inmate___571DF1D5" FromRole="INMATE" ToRole="DAVALAR" />
+    <NavigationProperty Name="DISIPLIN_RECORDS" Relationship="Self.FK__DISIPLIN___Inmat__5441852A" FromRole="INMATE" ToRole="DISIPLIN_RECORDS" />
+    <NavigationProperty Name="TRANSFER_RECORDS" Relationship="Self.FK__TRANSFER___Inmat__59FA5E80" FromRole="INMATE" ToRole="TRANSFER_RECORDS" />
+    <NavigationProperty Name="VISITS" Relationship="Self.FK__VISITS__Inmate_I__5EBF139D" FromRole="INMATE" ToRole="VISITS" />
+  </EntityType>
+  <EntityType Name="STAFF">
+    <Key>
+      <PropertyRef Name="Staff_ID" />
+    </Key>
+    <Property Name="Staff_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Full_Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Role" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Hire_Date" Type="DateTime" Precision="0" />
+    <NavigationProperty Name="CELLs" Relationship="Self.FK__CELL__Staff_ID__4E88ABD4" FromRole="STAFF" ToRole="CELL" />
+    <NavigationProperty Name="EQUIPMENTs" Relationship="Self.FK__EQUIPMENT__Staff__6383C8BA" FromRole="STAFF" ToRole="EQUIPMENT" />
+  </EntityType>
+  <EntityType Name="TRANSFER_RECORDS">
+    <Key>
+      <PropertyRef Name="Transfer_ID" />
+    </Key>
+    <Property Name="Transfer_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Transfer_Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Transfer_Date" Type="DateTime" Precision="3" />
+    <Property Name="Inmate_ID" Type="Int32" />
+    <Property Name="Target_Cell_ID" Type="Int32" />
+    <NavigationProperty Name="CELL" Relationship="Self.FK__TRANSFER___Targe__5AEE82B9" FromRole="TRANSFER_RECORDS" ToRole="CELL" />
+    <NavigationProperty Name="INMATE" Relationship="Self.FK__TRANSFER___Inmat__59FA5E80" FromRole="TRANSFER_RECORDS" ToRole="INMATE" />
+  </EntityType>
+  <EntityType Name="VISITOR">
+    <Key>
+      <PropertyRef Name="Visitor_ID" />
+    </Key>
+    <Property Name="Visitor_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Full_Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="VISITS" Relationship="Self.FK__VISITS__Visitor___5FB337D6" FromRole="VISITOR" ToRole="VISITS" />
+  </EntityType>
+  <EntityType Name="VISIT">
+    <Key>
+      <PropertyRef Name="Visit_ID" />
+    </Key>
+    <Property Name="Visit_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Visit_Date" Type="DateTime" Precision="3" />
+    <Property Name="Inmate_ID" Type="Int32" Nullable="false" />
+    <Property Name="Visitor_ID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="INMATE" Relationship="Self.FK__VISITS__Inmate_I__5EBF139D" FromRole="VISITS" ToRole="INMATE" />
+    <NavigationProperty Name="VISITOR" Relationship="Self.FK__VISITS__Visitor___5FB337D6" FromRole="VISITS" ToRole="VISITOR" />
+  </EntityType>
+  <Association Name="FK__CELL__Staff_ID__4E88ABD4">
+    <End Role="STAFF" Type="Self.STAFF" Multiplicity="0..1" />
+    <End Role="CELL" Type="Self.CELL" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="STAFF">
+        <PropertyRef Name="Staff_ID" />
+      </Principal>
+      <Dependent Role="CELL">
+        <PropertyRef Name="Staff_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__INMATE__Cell_ID__5165187F">
+    <End Role="CELL" Type="Self.CELL" Multiplicity="0..1" />
+    <End Role="INMATE" Type="Self.INMATE" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CELL">
+        <PropertyRef Name="Cell_ID" />
+      </Principal>
+      <Dependent Role="INMATE">
+        <PropertyRef Name="Cell_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__TRANSFER___Targe__5AEE82B9">
+    <End Role="CELL" Type="Self.CELL" Multiplicity="0..1" />
+    <End Role="TRANSFER_RECORDS" Type="Self.TRANSFER_RECORDS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CELL">
+        <PropertyRef Name="Cell_ID" />
+      </Principal>
+      <Dependent Role="TRANSFER_RECORDS">
+        <PropertyRef Name="Target_Cell_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__DAVALAR__Inmate___571DF1D5">
+    <End Role="INMATE" Type="Self.INMATE" Multiplicity="0..1" />
+    <End Role="DAVALAR" Type="Self.DAVALAR" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="INMATE">
+        <PropertyRef Name="Inmate_ID" />
+      </Principal>
+      <Dependent Role="DAVALAR">
+        <PropertyRef Name="Inmate_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__DISIPLIN___Inmat__5441852A">
+    <End Role="INMATE" Type="Self.INMATE" Multiplicity="0..1" />
+    <End Role="DISIPLIN_RECORDS" Type="Self.DISIPLIN_RECORDS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="INMATE">
+        <PropertyRef Name="Inmate_ID" />
+      </Principal>
+      <Dependent Role="DISIPLIN_RECORDS">
+        <PropertyRef Name="Inmate_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__EQUIPMENT__Staff__6383C8BA">
+    <End Role="STAFF" Type="Self.STAFF" Multiplicity="0..1" />
+    <End Role="EQUIPMENT" Type="Self.EQUIPMENT" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="STAFF">
+        <PropertyRef Name="Staff_ID" />
+      </Principal>
+      <Dependent Role="EQUIPMENT">
+        <PropertyRef Name="Staff_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__TRANSFER___Inmat__59FA5E80">
+    <End Role="INMATE" Type="Self.INMATE" Multiplicity="0..1" />
+    <End Role="TRANSFER_RECORDS" Type="Self.TRANSFER_RECORDS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="INMATE">
+        <PropertyRef Name="Inmate_ID" />
+      </Principal>
+      <Dependent Role="TRANSFER_RECORDS">
+        <PropertyRef Name="Inmate_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__VISITS__Inmate_I__5EBF139D">
+    <End Role="INMATE" Type="Self.INMATE" Multiplicity="1" />
+    <End Role="VISITS" Type="Self.VISIT" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="INMATE">
+        <PropertyRef Name="Inmate_ID" />
+      </Principal>
+      <Dependent Role="VISITS">
+        <PropertyRef Name="Inmate_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__VISITS__Visitor___5FB337D6">
+    <End Role="VISITOR" Type="Self.VISITOR" Multiplicity="1" />
+    <End Role="VISITS" Type="Self.VISIT" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="VISITOR">
+        <PropertyRef Name="Visitor_ID" />
+      </Principal>
+      <Dependent Role="VISITS">
+        <PropertyRef Name="Visitor_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="PrisonManagementDataBaseEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="CELLs" EntityType="Self.CELL" />
+    <EntitySet Name="DAVALARs" EntityType="Self.DAVALAR" />
+    <EntitySet Name="DISIPLIN_RECORDS" EntityType="Self.DISIPLIN_RECORDS" />
+    <EntitySet Name="EQUIPMENTs" EntityType="Self.EQUIPMENT" />
+    <EntitySet Name="INMATEs" EntityType="Self.INMATE" />
+    <EntitySet Name="STAFFs" EntityType="Self.STAFF" />
+    <EntitySet Name="TRANSFER_RECORDS" EntityType="Self.TRANSFER_RECORDS" />
+    <EntitySet Name="VISITORs" EntityType="Self.VISITOR" />
+    <EntitySet Name="VISITS" EntityType="Self.VISIT" />
+    <AssociationSet Name="FK__CELL__Staff_ID__4E88ABD4" Association="Self.FK__CELL__Staff_ID__4E88ABD4">
+      <End Role="STAFF" EntitySet="STAFFs" />
+      <End Role="CELL" EntitySet="CELLs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__INMATE__Cell_ID__5165187F" Association="Self.FK__INMATE__Cell_ID__5165187F">
+      <End Role="CELL" EntitySet="CELLs" />
+      <End Role="INMATE" EntitySet="INMATEs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__TRANSFER___Targe__5AEE82B9" Association="Self.FK__TRANSFER___Targe__5AEE82B9">
+      <End Role="CELL" EntitySet="CELLs" />
+      <End Role="TRANSFER_RECORDS" EntitySet="TRANSFER_RECORDS" />
+    </AssociationSet>
+    <AssociationSet Name="FK__DAVALAR__Inmate___571DF1D5" Association="Self.FK__DAVALAR__Inmate___571DF1D5">
+      <End Role="INMATE" EntitySet="INMATEs" />
+      <End Role="DAVALAR" EntitySet="DAVALARs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__DISIPLIN___Inmat__5441852A" Association="Self.FK__DISIPLIN___Inmat__5441852A">
+      <End Role="INMATE" EntitySet="INMATEs" />
+      <End Role="DISIPLIN_RECORDS" EntitySet="DISIPLIN_RECORDS" />
+    </AssociationSet>
+    <AssociationSet Name="FK__EQUIPMENT__Staff__6383C8BA" Association="Self.FK__EQUIPMENT__Staff__6383C8BA">
+      <End Role="STAFF" EntitySet="STAFFs" />
+      <End Role="EQUIPMENT" EntitySet="EQUIPMENTs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__TRANSFER___Inmat__59FA5E80" Association="Self.FK__TRANSFER___Inmat__59FA5E80">
+      <End Role="INMATE" EntitySet="INMATEs" />
+      <End Role="TRANSFER_RECORDS" EntitySet="TRANSFER_RECORDS" />
+    </AssociationSet>
+    <AssociationSet Name="FK__VISITS__Inmate_I__5EBF139D" Association="Self.FK__VISITS__Inmate_I__5EBF139D">
+      <End Role="INMATE" EntitySet="INMATEs" />
+      <End Role="VISITS" EntitySet="VISITS" />
+    </AssociationSet>
+    <AssociationSet Name="FK__VISITS__Visitor___5FB337D6" Association="Self.FK__VISITS__Visitor___5FB337D6">
+      <End Role="VISITOR" EntitySet="VISITORs" />
+      <End Role="VISITS" EntitySet="VISITS" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

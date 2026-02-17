@@ -1,0 +1,52 @@
+﻿@page "/inmates/create"
+@using Microsoft.EntityFrameworkCore
+@using SengWeb.Data
+@using DataAccess
+@inject IDbContextFactory<SengWebContext> DbFactory
+@inject NavigationManager NavigationManager
+@rendermode InteractiveServer
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white"><h3>👤 Yeni Mahkum Kaydı</h3></div>
+        <div class="card-body">
+            <EditForm Model="INMATE" OnValidSubmit="HandleSubmit">
+                <div class="row g-3">
+                    <div class="col-md-6"><label>Adı Soyadı:</label><InputText @bind-Value="INMATE.Full_Name" class="form-control" /></div>
+                    <div class="col-md-3"><label>Yaş:</label><InputNumber @bind-Value="INMATE.Age" class="form-control" /></div>
+                    <div class="col-md-3">
+                        <label>Güvenlik:</label>
+                        <InputSelect @bind-Value="INMATE.Security_Level" class="form-select">
+                            <option value="Düşük">Düşük</option>
+                            <option value="Orta">Orta</option>
+                            <option value="Yüksek">Yüksek</option>
+                        </InputSelect>
+                    </div>
+                    <div class="col-md-6">
+                        <label>Hücre:</label>
+                        <select @bind="INMATE.Cell_ID" class="form-select">
+                            <option value="1">E-501 (Revir)</option>
+                            <option value="2">B-203 (B Blok)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-success">💾 Gerçekten Kaydet</button>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+</div>
+
+@code {
+    public INMATE INMATE { get; set; } = new() { Status = "Tutuklu", Security_Level = "Orta", Admission_Date = DateTime.Now, Date_of_Birth = DateTime.Now.AddYears(-20) };
+
+    private async Task HandleSubmit()
+    {
+        using var context = DbFactory.CreateDbContext();
+        // Ham SQL ile triggerları baypas ederek gerçek kayıt atıyoruz
+        string sql = "INSERT INTO INMATE (Full_Name, Age, Status, Date_of_Birth, Admission_Date, Cell_ID, Security_Level) VALUES ({0}, {1}, {2}, {3}, {4}, {5}, {6})";
+        await context.Database.ExecuteSqlRawAsync(sql, INMATE.Full_Name, INMATE.Age, INMATE.Status, INMATE.Date_of_Birth, INMATE.Admission_Date, INMATE.Cell_ID, INMATE.Security_Level);
+        NavigationManager.NavigateTo("/inmates");
+    }
+}

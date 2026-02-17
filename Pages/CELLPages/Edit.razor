@@ -1,0 +1,110 @@
+﻿@page "/cells/edit"
+@using Microsoft.EntityFrameworkCore
+@using DataAccess
+@inject IDbContextFactory<SengWeb.Data.SengWebContext> DbFactory
+@inject NavigationManager NavigationManager
+
+
+<PageTitle>Edit</PageTitle>
+
+<h1>Edit</h1>
+
+<h2>CELL</h2>
+<hr />
+@if (CELL is null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-4">
+            <EditForm method="post" Model="CELL" OnValidSubmit="UpdateCELL" FormName="edit" Enhance>
+                <DataAnnotationsValidator />
+                <ValidationSummary role="alert"/>
+                <input type="hidden" name="CELL.Cell_ID" value="@CELL.Cell_ID" />
+                <div class="mb-3">
+                    <label for="cell_number" class="form-label">Cell_Number:</label>
+                    <InputText id="cell_number" @bind-Value="CELL.Cell_Number" class="form-control" />
+                    <ValidationMessage For="() => CELL.Cell_Number" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="block_name" class="form-label">Block_Name:</label>
+                    <InputText id="block_name" @bind-Value="CELL.Block_Name" class="form-control" />
+                    <ValidationMessage For="() => CELL.Block_Name" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="capacity" class="form-label">Capacity:</label>
+                    <InputNumber id="capacity" @bind-Value="CELL.Capacity" class="form-control" />
+                    <ValidationMessage For="() => CELL.Capacity" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="security_level" class="form-label">Security_Level:</label>
+                    <InputText id="security_level" @bind-Value="CELL.Security_Level" class="form-control" />
+                    <ValidationMessage For="() => CELL.Security_Level" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="staff_id" class="form-label">Staff_ID:</label>
+                    <InputNumber id="staff_id" @bind-Value="CELL.Staff_ID" class="form-control" />
+                    <ValidationMessage For="() => CELL.Staff_ID" class="text-danger" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </EditForm>
+        </div>
+    </div>
+}
+
+<div>
+    <a href="/cells">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    private int Cell_ID { get; set; }
+
+    [SupplyParameterFromForm]
+    private CELL? CELL { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        CELL ??= await context.CELL.FirstOrDefaultAsync(m => m.Cell_ID == Cell_ID);
+
+        if (CELL is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+
+    // To protect from overposting attacks, enable the specific properties you want to bind to.
+    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task UpdateCELL()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Attach(CELL!).State = EntityState.Modified;
+
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!CELLExists(CELL!.Cell_ID))
+            {
+                NavigationManager.NotFound();
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        NavigationManager.NavigateTo("/cells");
+    }
+
+    private bool CELLExists(int cell_id)
+    {
+        using var context = DbFactory.CreateDbContext();
+        return context.CELL.Any(e => e.Cell_ID == cell_id);
+    }
+}

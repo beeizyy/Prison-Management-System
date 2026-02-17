@@ -1,0 +1,68 @@
+﻿@page "/disiplin_records/create"
+@using Microsoft.EntityFrameworkCore
+@using DataAccess
+@inject IDbContextFactory<SengWeb.Data.SengWebContext> DbFactory
+@inject NavigationManager NavigationManager
+
+
+
+<PageTitle>Create</PageTitle>
+
+<h1>Create</h1>
+
+<h2>DISIPLIN_RECORDS</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <EditForm method="post" Model="DISIPLIN_RECORDS" OnValidSubmit="AddDISIPLIN_RECORDS" FormName="create" Enhance>
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert"/>
+            <div class="mb-3">
+                <label for="violation_type" class="form-label">Violation_Type:</label> 
+                <InputText id="violation_type" @bind-Value="DISIPLIN_RECORDS.Violation_Type" class="form-control" /> 
+                <ValidationMessage For="() => DISIPLIN_RECORDS.Violation_Type" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="violation_date" class="form-label">Violation_Date:</label> 
+                <InputDate id="violation_date" @bind-Value="DISIPLIN_RECORDS.Violation_Date" class="form-control" /> 
+                <ValidationMessage For="() => DISIPLIN_RECORDS.Violation_Date" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="sanction" class="form-label">Sanction:</label> 
+                <InputText id="sanction" @bind-Value="DISIPLIN_RECORDS.Sanction" class="form-control" /> 
+                <ValidationMessage For="() => DISIPLIN_RECORDS.Sanction" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="location" class="form-label">Location:</label> 
+                <InputText id="location" @bind-Value="DISIPLIN_RECORDS.Location" class="form-control" /> 
+                <ValidationMessage For="() => DISIPLIN_RECORDS.Location" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="inmate_id" class="form-label">Inmate_ID:</label> 
+                <InputNumber id="inmate_id" @bind-Value="DISIPLIN_RECORDS.Inmate_ID" class="form-control" /> 
+                <ValidationMessage For="() => DISIPLIN_RECORDS.Inmate_ID" class="text-danger" /> 
+            </div>        
+            <button type="submit" class="btn btn-primary">Create</button>
+        </EditForm>
+    </div>
+</div>
+
+<div>
+    <a href="/disiplin_records">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    private DISIPLIN_RECORDS DISIPLIN_RECORDS { get; set; } = default!;
+
+    protected override void OnInitialized() => DISIPLIN_RECORDS ??= new();
+
+    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task AddDISIPLIN_RECORDS()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.DISIPLIN_RECORDS.Add(DISIPLIN_RECORDS);
+        await context.SaveChangesAsync();
+        NavigationManager.NavigateTo("/disiplin_records");
+    }
+}

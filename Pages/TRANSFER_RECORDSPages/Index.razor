@@ -1,0 +1,39 @@
+﻿@page "/transfer_records"
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using DataAccess
+@using SengWeb.Data
+@implements IAsyncDisposable
+@inject IDbContextFactory<SengWeb.Data.SengWebContext> DbFactory
+
+<PageTitle>Index</PageTitle>
+
+<h1>Index</h1>
+
+<p>
+    <a href="transfer_records/create">Create New</a>
+</p>
+
+<QuickGrid Class="table" Items="context.TRANSFER_RECORDS">
+    <PropertyColumn Property="transfer_records => transfer_records.Transfer_Type" />
+    <PropertyColumn Property="transfer_records => transfer_records.Transfer_Date" />
+    <PropertyColumn Property="transfer_records => transfer_records.Inmate_ID" />
+    <PropertyColumn Property="transfer_records => transfer_records.Target_Cell_ID" />
+
+    <TemplateColumn Context="transfer_records">
+        <a href="@($"transfer_records/edit?transfer_id={transfer_records.Transfer_ID}")">Edit</a> |
+        <a href="@($"transfer_records/details?transfer_id={transfer_records.Transfer_ID}")">Details</a> |
+        <a href="@($"transfer_records/delete?transfer_id={transfer_records.Transfer_ID}")">Delete</a>
+    </TemplateColumn>
+</QuickGrid>
+
+@code {
+    private SengWebContext context = default!;
+
+    protected override void OnInitialized()
+    {
+        context = DbFactory.CreateDbContext();
+    }
+
+    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+}

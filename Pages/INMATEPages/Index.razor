@@ -1,0 +1,82 @@
+﻿@page "/inmates"
+@using Microsoft.EntityFrameworkCore
+@using SengWeb.Data
+@using DataAccess
+@inject IDbContextFactory<SengWebContext> DbFactory
+@rendermode InteractiveServer
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>⛓️ Mahkum Yönetim Sistemi</h2>
+        <a href="inmates/create" class="btn btn-primary shadow">➕ Yeni Mahkum Kaydı</a>
+    </div>
+
+    <table class="table table-hover shadow-sm bg-white">
+        <thead class="table-dark">
+            <tr>
+                <th>Ad Soyad</th>
+                <th>Yaş</th>
+                <th>Güvenlik Seviyesi</th>
+                <th>Hücre ID</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (InmateList != null)
+            {
+                @foreach (var inmate in InmateList)
+                {
+                    <tr>
+                        <td class="fw-bold">@inmate.Full_Name</td>
+                        <td>@inmate.Age</td>
+                        <td>
+                            @* Güvenlik durumuna göre renk değiştiren rozet *@
+                            <span class="badge @(inmate.Security_Level == "Yüksek" ? "bg-danger" : "bg-warning text-dark")">
+                                @inmate.Security_Level
+                            </span>
+                        </td>
+                        <td><span class="badge bg-secondary">#@inmate.Cell_ID</span></td>
+                        <td>
+                            @* SİLME BUTONU *@
+                            <button class="btn btn-danger btn-sm" @onclick="() => DeleteInmate(inmate.Inmate_ID)">🗑️ Sil</button>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    private List<INMATE> InmateList = new();
+
+    protected override async Task OnInitializedAsync() => await LoadData();
+
+    private async Task LoadData()
+    {
+        using var context = DbFactory.CreateDbContext();
+        // En son ekleneni en üstte görmek için OrderByDescending kullanıyoruz
+        InmateList = await context.INMATE.OrderByDescending(x => x.Inmate_ID).ToListAsync();
+    }
+
+    // SİLME FONKSİYONU
+    private async Task DeleteInmate(int id)
+    {
+        try
+        {
+            using var context = DbFactory.CreateDbContext();
+            var inmate = await context.INMATE.FindAsync(id);
+            if (inmate != null)
+            {
+                context.INMATE.Remove(inmate);
+                await context.SaveChangesAsync();
+                await LoadData(); // Listeyi anında yeniler
+            }
+        }
+        catch (Exception ex)
+        {
+            // Silme hatası olursa (Foregin Key vb.) burada yakalanır
+            Console.WriteLine(ex.Message);
+        }
+    }
+}

@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="PrisonManagementDataBaseModelStoreContainer" CdmEntityContainer="PrisonManagementDataBaseEntities">
+    <EntitySetMapping Name="CELLs">
+      <EntityTypeMapping TypeName="PrisonManagementDataBaseModel.CELL">
+        <MappingFragment StoreEntitySet="CELL">
+          <ScalarProperty Name="Cell_ID" ColumnName="Cell_ID" />
+          <ScalarProperty Name="Cell_Number" ColumnName="Cell_Number" />
+          <ScalarProperty Name="Block_Name" ColumnName="Block_Name" />
+          <ScalarProperty Name="Capacity" ColumnName="Capacity" />
+          <ScalarProperty Name="Security_Level" ColumnName="Security_Level" />
+          <ScalarProperty Name="Staff_ID" ColumnName="Staff_ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DAVALARs">
+      <EntityTypeMapping TypeName="PrisonManagementDataBaseModel.DAVALAR">
+        <MappingFragment StoreEntitySet="DAVALAR">
+          <ScalarProperty Name="Case_ID" ColumnName="Case_ID" />
+          <ScalarProperty Name="Crime_Type" ColumnName="Crime_Type" />
+          <ScalarProperty Name="Sentence_Length" ColumnName="Sentence_Length" />
+          <ScalarProperty Name="Court_Name" ColumnName="Court_Name" />
+          <ScalarProperty Name="Court_Date" ColumnName="Court_Date" />
+          <ScalarProperty Name="Case_Status" ColumnName="Case_Status" />
+          <ScalarProperty Name="Inmate_ID" ColumnName="Inmate_ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DISIPLIN_RECORDS">
+      <EntityTypeMapping TypeName="PrisonManagementDataBaseModel.DISIPLIN_RECORDS">
+        <MappingFragment StoreEntitySet="DISIPLIN_RECORDS">
+          <ScalarProperty Name="Record_ID" ColumnName="Record_ID" />
+          <ScalarProperty Name="Violation_Type" ColumnName="Violation_Type" />
+          <ScalarProperty Name="Violation_Date" ColumnName="Violation_Date" />
+          <ScalarProperty Name="Sanction" ColumnName="Sanction" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="Inmate_ID" ColumnName="Inmate_ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="EQUIPMENTs">
+      <EntityTypeMapping TypeName="PrisonManagementDataBaseModel.EQUIPMENT">
+        <MappingFragment StoreEntitySet="EQUIPMENT">
+          <ScalarProperty Name="Equipment_ID" ColumnName="Equipment_ID" />
+          <ScalarProperty Name="Item_Name" ColumnName="Item_Name" />
+          <ScalarProperty Name="Staff_ID" ColumnName="Staff_ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="INMATEs">
+      <EntityTypeMapping TypeName="PrisonManagementDataBaseModel.INMATE">
+        <MappingFragment StoreEntitySet="INMATE">
+          <ScalarProperty Name="Inmate_ID" ColumnName="Inmate_ID" />
+          <ScalarProperty Name="Full_Name" ColumnName="Full_Name" />
+          <ScalarProperty Name="Date_of_Birth" ColumnName="Date_of_Birth" />
+          <ScalarProperty Name="Admission_Date" ColumnName="Admission_Date" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="Security_Level" ColumnName="Security_Level" />
+          <ScalarProperty Name="Age" ColumnName="Age" />
+          <ScalarProperty Name="Cell_ID" ColumnName="Cell_ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="STAFFs">
+      <EntityTypeMapping TypeName="PrisonManagementDataBaseModel.STAFF">
+        <MappingFragment StoreEntitySet="STAFF">
+          <ScalarProperty Name="Staff_ID" ColumnName="Staff_ID" />
+          <ScalarProperty Name="Full_Name" ColumnName="Full_Name" />
+          <ScalarProperty Name="Role" ColumnName="Role" />
+          <ScalarProperty Name="Hire_Date" ColumnName="Hire_Date" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TRANSFER_RECORDS">
+      <EntityTypeMapping TypeName="PrisonManagementDataBaseModel.TRANSFER_RECORDS">
+        <MappingFragment StoreEntitySet="TRANSFER_RECORDS">
+          <ScalarProperty Name="Transfer_ID" ColumnName="Transfer_ID" />
+          <ScalarProperty Name="Transfer_Type" ColumnName="Transfer_Type" />
+          <ScalarProperty Name="Transfer_Date" ColumnName="Transfer_Date" />
+          <ScalarProperty Name="Inmate_ID" ColumnName="Inmate_ID" />
+          <ScalarProperty Name="Target_Cell_ID" ColumnName="Target_Cell_ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VISITORs">
+      <EntityTypeMapping TypeName="PrisonManagementDataBaseModel.VISITOR">
+        <MappingFragment StoreEntitySet="VISITOR">
+          <ScalarProperty Name="Visitor_ID" ColumnName="Visitor_ID" />
+          <ScalarProperty Name="Full_Name" ColumnName="Full_Name" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VISITS">
+      <EntityTypeMapping TypeName="PrisonManagementDataBaseModel.VISIT">
+        <MappingFragment StoreEntitySet="VISITS">
+          <ScalarProperty Name="Visit_ID" ColumnName="Visit_ID" />
+          <ScalarProperty Name="Visit_Date" ColumnName="Visit_Date" />
+          <ScalarProperty Name="Inmate_ID" ColumnName="Inmate_ID" />
+          <ScalarProperty Name="Visitor_ID" ColumnName="Visitor_ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

@@ -1,0 +1,95 @@
+﻿@page "/visitors/edit"
+@using Microsoft.EntityFrameworkCore
+@using DataAccess
+@inject IDbContextFactory<SengWeb.Data.SengWebContext> DbFactory
+@inject NavigationManager NavigationManager
+
+
+<PageTitle>Edit</PageTitle>
+
+<h1>Edit</h1>
+
+<h2>VISITOR</h2>
+<hr />
+@if (VISITOR is null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-4">
+            <EditForm method="post" Model="VISITOR" OnValidSubmit="UpdateVISITOR" FormName="edit" Enhance>
+                <DataAnnotationsValidator />
+                <ValidationSummary role="alert"/>
+                <input type="hidden" name="VISITOR.Visitor_ID" value="@VISITOR.Visitor_ID" />
+                <div class="mb-3">
+                    <label for="full_name" class="form-label">Full_Name:</label>
+                    <InputText id="full_name" @bind-Value="VISITOR.Full_Name" class="form-control" />
+                    <ValidationMessage For="() => VISITOR.Full_Name" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="status" class="form-label">Status:</label>
+                    <InputText id="status" @bind-Value="VISITOR.Status" class="form-control" />
+                    <ValidationMessage For="() => VISITOR.Status" class="text-danger" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </EditForm>
+        </div>
+    </div>
+}
+
+<div>
+    <a href="/visitors">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    private int Visitor_ID { get; set; }
+
+    [SupplyParameterFromForm]
+    private VISITOR? VISITOR { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        VISITOR ??= await context.VISITOR.FirstOrDefaultAsync(m => m.Visitor_ID == Visitor_ID);
+
+        if (VISITOR is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+
+    // To protect from overposting attacks, enable the specific properties you want to bind to.
+    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task UpdateVISITOR()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Attach(VISITOR!).State = EntityState.Modified;
+
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!VISITORExists(VISITOR!.Visitor_ID))
+            {
+                NavigationManager.NotFound();
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        NavigationManager.NavigateTo("/visitors");
+    }
+
+    private bool VISITORExists(int visitor_id)
+    {
+        using var context = DbFactory.CreateDbContext();
+        return context.VISITOR.Any(e => e.Visitor_ID == visitor_id);
+    }
+}

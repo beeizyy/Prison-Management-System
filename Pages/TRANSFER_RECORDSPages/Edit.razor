@@ -1,0 +1,105 @@
+﻿@page "/transfer_records/edit"
+@using Microsoft.EntityFrameworkCore
+@using DataAccess
+@inject IDbContextFactory<SengWeb.Data.SengWebContext> DbFactory
+@inject NavigationManager NavigationManager
+
+
+<PageTitle>Edit</PageTitle>
+
+<h1>Edit</h1>
+
+<h2>TRANSFER_RECORDS</h2>
+<hr />
+@if (TRANSFER_RECORDS is null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-4">
+            <EditForm method="post" Model="TRANSFER_RECORDS" OnValidSubmit="UpdateTRANSFER_RECORDS" FormName="edit" Enhance>
+                <DataAnnotationsValidator />
+                <ValidationSummary role="alert"/>
+                <input type="hidden" name="TRANSFER_RECORDS.Transfer_ID" value="@TRANSFER_RECORDS.Transfer_ID" />
+                <div class="mb-3">
+                    <label for="transfer_type" class="form-label">Transfer_Type:</label>
+                    <InputText id="transfer_type" @bind-Value="TRANSFER_RECORDS.Transfer_Type" class="form-control" />
+                    <ValidationMessage For="() => TRANSFER_RECORDS.Transfer_Type" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="transfer_date" class="form-label">Transfer_Date:</label>
+                    <InputDate id="transfer_date" @bind-Value="TRANSFER_RECORDS.Transfer_Date" class="form-control" />
+                    <ValidationMessage For="() => TRANSFER_RECORDS.Transfer_Date" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="inmate_id" class="form-label">Inmate_ID:</label>
+                    <InputNumber id="inmate_id" @bind-Value="TRANSFER_RECORDS.Inmate_ID" class="form-control" />
+                    <ValidationMessage For="() => TRANSFER_RECORDS.Inmate_ID" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="target_cell_id" class="form-label">Target_Cell_ID:</label>
+                    <InputNumber id="target_cell_id" @bind-Value="TRANSFER_RECORDS.Target_Cell_ID" class="form-control" />
+                    <ValidationMessage For="() => TRANSFER_RECORDS.Target_Cell_ID" class="text-danger" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </EditForm>
+        </div>
+    </div>
+}
+
+<div>
+    <a href="/transfer_records">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    private int Transfer_ID { get; set; }
+
+    [SupplyParameterFromForm]
+    private TRANSFER_RECORDS? TRANSFER_RECORDS { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        TRANSFER_RECORDS ??= await context.TRANSFER_RECORDS.FirstOrDefaultAsync(m => m.Transfer_ID == Transfer_ID);
+
+        if (TRANSFER_RECORDS is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+
+    // To protect from overposting attacks, enable the specific properties you want to bind to.
+    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task UpdateTRANSFER_RECORDS()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Attach(TRANSFER_RECORDS!).State = EntityState.Modified;
+
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!TRANSFER_RECORDSExists(TRANSFER_RECORDS!.Transfer_ID))
+            {
+                NavigationManager.NotFound();
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        NavigationManager.NavigateTo("/transfer_records");
+    }
+
+    private bool TRANSFER_RECORDSExists(int transfer_id)
+    {
+        using var context = DbFactory.CreateDbContext();
+        return context.TRANSFER_RECORDS.Any(e => e.Transfer_ID == transfer_id);
+    }
+}

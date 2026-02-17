@@ -1,0 +1,41 @@
+﻿@page "/disiplin_records"
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using DataAccess
+@using SengWeb.Data
+@implements IAsyncDisposable
+@inject IDbContextFactory<SengWeb.Data.SengWebContext> DbFactory
+
+
+<PageTitle>Index</PageTitle>
+
+<h1>Index</h1>
+
+<p>
+    <a href="disiplin_records/create">Create New</a>
+</p>
+
+<QuickGrid Class="table" Items="context.DISIPLIN_RECORDS">
+    <PropertyColumn Property="disiplin_records => disiplin_records.Violation_Type" />
+    <PropertyColumn Property="disiplin_records => disiplin_records.Violation_Date" />
+    <PropertyColumn Property="disiplin_records => disiplin_records.Sanction" />
+    <PropertyColumn Property="disiplin_records => disiplin_records.Location" />
+    <PropertyColumn Property="disiplin_records => disiplin_records.Inmate_ID" />
+
+    <TemplateColumn Context="disiplin_records">
+        <a href="@($"disiplin_records/edit?record_id={disiplin_records.Record_ID}")">Edit</a> |
+        <a href="@($"disiplin_records/details?record_id={disiplin_records.Record_ID}")">Details</a> |
+        <a href="@($"disiplin_records/delete?record_id={disiplin_records.Record_ID}")">Delete</a>
+    </TemplateColumn>
+</QuickGrid>
+
+@code {
+    private SengWebContext context = default!;
+
+    protected override void OnInitialized()
+    {
+        context = DbFactory.CreateDbContext();
+    }
+
+    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+}

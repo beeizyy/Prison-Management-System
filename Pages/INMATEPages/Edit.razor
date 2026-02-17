@@ -1,0 +1,120 @@
+﻿@page "/inmates/edit"
+@using Microsoft.EntityFrameworkCore
+@using DataAccess
+@inject IDbContextFactory<SengWeb.Data.SengWebContext> DbFactory
+@inject NavigationManager NavigationManager
+
+
+<PageTitle>Edit</PageTitle>
+
+<h1>Edit</h1>
+
+<h2>INMATE</h2>
+<hr />
+@if (INMATE is null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-4">
+            <EditForm method="post" Model="INMATE" OnValidSubmit="UpdateINMATE" FormName="edit" Enhance>
+                <DataAnnotationsValidator />
+                <ValidationSummary role="alert"/>
+                <input type="hidden" name="INMATE.Inmate_ID" value="@INMATE.Inmate_ID" />
+                <div class="mb-3">
+                    <label for="full_name" class="form-label">Full_Name:</label>
+                    <InputText id="full_name" @bind-Value="INMATE.Full_Name" class="form-control" />
+                    <ValidationMessage For="() => INMATE.Full_Name" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="date_of_birth" class="form-label">Date_of_Birth:</label>
+                    <InputDate id="date_of_birth" @bind-Value="INMATE.Date_of_Birth" class="form-control" />
+                    <ValidationMessage For="() => INMATE.Date_of_Birth" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="admission_date" class="form-label">Admission_Date:</label>
+                    <InputDate id="admission_date" @bind-Value="INMATE.Admission_Date" class="form-control" />
+                    <ValidationMessage For="() => INMATE.Admission_Date" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="status" class="form-label">Status:</label>
+                    <InputText id="status" @bind-Value="INMATE.Status" class="form-control" />
+                    <ValidationMessage For="() => INMATE.Status" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="security_level" class="form-label">Security_Level:</label>
+                    <InputText id="security_level" @bind-Value="INMATE.Security_Level" class="form-control" />
+                    <ValidationMessage For="() => INMATE.Security_Level" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="age" class="form-label">Age:</label>
+                    <InputNumber id="age" @bind-Value="INMATE.Age" class="form-control" />
+                    <ValidationMessage For="() => INMATE.Age" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="cell_id" class="form-label">Cell_ID:</label>
+                    <InputNumber id="cell_id" @bind-Value="INMATE.Cell_ID" class="form-control" />
+                    <ValidationMessage For="() => INMATE.Cell_ID" class="text-danger" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </EditForm>
+        </div>
+    </div>
+}
+
+<div>
+    <a href="/inmates">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    private int Inmate_ID { get; set; }
+
+    [SupplyParameterFromForm]
+    private INMATE? INMATE { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        INMATE ??= await context.INMATE.FirstOrDefaultAsync(m => m.Inmate_ID == Inmate_ID);
+
+        if (INMATE is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+
+    // To protect from overposting attacks, enable the specific properties you want to bind to.
+    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task UpdateINMATE()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Attach(INMATE!).State = EntityState.Modified;
+
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!INMATEExists(INMATE!.Inmate_ID))
+            {
+                NavigationManager.NotFound();
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        NavigationManager.NavigateTo("/inmates");
+    }
+
+    private bool INMATEExists(int inmate_id)
+    {
+        using var context = DbFactory.CreateDbContext();
+        return context.INMATE.Any(e => e.Inmate_ID == inmate_id);
+    }
+}

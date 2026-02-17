@@ -1,0 +1,45 @@
+@page "/"
+@rendermode InteractiveServer
+@inject NavigationManager Navigation
+@layout Layout.EmptyLayout
+
+<div style="display:flex; justify-content:center; align-items:center; height:100vh; background-color:#f2f2f2;">
+    <div style="background-color:white; padding:40px; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,0.1); width:300px;">
+        <h3 style="text-align:center;">Giriþ Yap</h3>
+        <br />
+
+        <div class="mb-3">
+            <label>Kullanýcý Adý</label>
+            <input @bind="loginUser.Username" class="form-control" placeholder="admin" />
+        </div>
+
+        <div class="mb-3">
+            <label>Þifre</label>
+            <input @bind="loginUser.Password" type="password" class="form-control" placeholder="1234" />
+        </div>
+
+        <button class="btn btn-primary w-100" @onclick="ValidateUser">Giriþ</button>
+
+        @if (!string.IsNullOrEmpty(errorMessage))
+        {
+            <div class="text-danger mt-2" style="text-align:center;">@errorMessage</div>
+        }
+    </div>
+</div>
+
+@code {
+    private User loginUser = new User();
+    private string errorMessage = "";
+
+    public class User
+    {
+        public string Username { get; set; } = "";
+        public string Password { get; set; } = "";
+    }
+
+    private void ValidateUser()
+    {
+        // Butona basýlýnca çalýþacak kod:
+        Navigation.NavigateTo("/home");
+    }
+}

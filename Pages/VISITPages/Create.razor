@@ -1,0 +1,100 @@
+﻿@page "/visits/create"
+@using Microsoft.EntityFrameworkCore
+@using SengWeb.Data
+@using DataAccess
+@rendermode InteractiveServer
+
+@inject IDbContextFactory<SengWebContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Yeni Ziyaret Kaydı</PageTitle>
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-info text-white">
+            <h3 class="mb-0">📅 Yeni Ziyaret Randevusu</h3>
+        </div>
+        <div class="card-body">
+            <EditForm Model="VISIT" OnValidSubmit="AddVisit" FormName="CreateVisitForm">
+                <AntiforgeryToken />
+                <DataAnnotationsValidator />
+
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label fw-bold">Ziyaret Tarihi:</label>
+                        <InputDate @bind-Value="VISIT.Visit_Date" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Ziyaret Edilecek Mahkum:</label>
+                        <InputSelect @bind-Value="VISIT.Inmate_ID" class="form-select">
+                            <option value="0">-- Mahkum Seçiniz --</option>
+                            @if (InmateList != null)
+                            {
+                                foreach (var inmate in InmateList)
+                                {
+                                    <option value="@inmate.Inmate_ID">@inmate.Full_Name</option>
+                                }
+                            }
+                        </InputSelect>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Ziyaretçi:</label>
+                        <InputSelect @bind-Value="VISIT.Visitor_ID" class="form-select">
+                            <option value="0">-- Ziyaretçi Seçiniz --</option>
+                            @if (VisitorList != null)
+                            {
+                                foreach (var visitor in VisitorList)
+                                {
+                                    <option value="@visitor.Visitor_ID">@visitor.Full_Name</option>
+                                }
+                            }
+                        </InputSelect>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-info text-white px-5 shadow">💾 Kaydet</button>
+                    <a href="/visits" class="btn btn-secondary px-4 shadow-sm">❌ İptal</a>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    private VISIT VISIT { get; set; } = new();
+
+    private List<INMATE> InmateList = new();
+    private List<VISITOR> VisitorList = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        InmateList = await context.INMATE.ToListAsync();
+        VisitorList = await context.VISITOR.ToListAsync();
+
+        if (VISIT.Visit_Date == null) VISIT.Visit_Date = DateTime.Now;
+    }
+
+    private async Task AddVisit()
+    {
+        try
+        {
+            using var context = DbFactory.CreateDbContext();
+
+            // "Duration" hatası aldığın için o satırı sildik.
+            // Sadece ana tabloya ekleme yapıyoruz:
+            context.Entry(VISIT).State = EntityState.Added;
+
+            await context.SaveChangesAsync();
+            NavigationManager.NavigateTo("/visits");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Hata: " + ex.Message);
+        }
+    }
+}

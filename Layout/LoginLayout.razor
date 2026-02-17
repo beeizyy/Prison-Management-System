@@ -1,0 +1,45 @@
+﻿
+@rendermode InteractiveServer
+@inject NavigationManager Navigation
+@layout Layout.EmptyLayout
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="card shadow border-0">
+                <div class="card-header bg-dark text-white text-center py-3">
+                    <h4 class="mb-0">Sistem Girişi</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form onsubmit="return false;">
+                        <div class="mb-3">
+                            <label class="form-label">Kullanıcı Adı</label>
+                            <input class="form-control" @bind="username" placeholder="admin" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Şifre</label>
+                            <input type="password" class="form-control" @bind="password" placeholder="1234" required />
+                        </div>
+
+                        <button type="submit" class="btn btn-dark w-100 py-2 mt-2" @onclick="HandleLogin">Giriş Yap</button>
+                    </form>
+                </div>
+            </div>
+            <div class="alert alert-info mt-3 text-center small">
+                Blazor Test Modu: Herhangi bir veriyle giriş yapabilirsiniz.
+            </div>
+        </div>
+    </div>
+</div>
+@code {
+    // Değişkenlere varsayılan olarak boş tırnak ("") veriyoruz ki hata vermesin.
+    private string username = "";
+    private string password = "";
+
+    private void HandleLogin()
+    {
+        // Butona basılınca Ana Sayfaya (/home) fırlat!
+        Navigation.NavigateTo("/home");
+    }
+}

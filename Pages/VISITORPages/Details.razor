@@ -1,0 +1,49 @@
+﻿@page "/visitors/details"
+@using Microsoft.EntityFrameworkCore
+@using DataAccess
+@inject IDbContextFactory<SengWeb.Data.SengWebContext> DbFactory
+@inject NavigationManager NavigationManager
+
+
+<PageTitle>Details</PageTitle>
+
+<h1>Details</h1>
+
+<div>
+    <h2>VISITOR</h2>
+    <hr />
+    @if (visitor is null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else {
+        <dl class="row">
+            <dt class="col-sm-2">Full_Name</dt>
+            <dd class="col-sm-10">@visitor.Full_Name</dd>
+            <dt class="col-sm-2">Status</dt>
+            <dd class="col-sm-10">@visitor.Status</dd>
+        </dl>
+        <div>
+            <a href="@($"/visitors/edit?visitor_id={visitor.Visitor_ID}")">Edit</a> |
+            <a href="@($"/visitors")">Back to List</a>
+        </div>
+    }
+</div>
+
+@code {
+    private VISITOR? visitor;
+
+    [SupplyParameterFromQuery]
+    private int Visitor_ID { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        visitor = await context.VISITOR.FirstOrDefaultAsync(m => m.Visitor_ID == Visitor_ID);
+
+        if (visitor is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+}

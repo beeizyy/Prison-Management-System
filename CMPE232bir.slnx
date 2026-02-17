@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="DataAccess/DataAccess.csproj" Id="cebbf49e-5828-4b59-af64-b85d47923927" />
+  <Project Path="SengWeb/SengWeb.csproj" />
+</Solution>

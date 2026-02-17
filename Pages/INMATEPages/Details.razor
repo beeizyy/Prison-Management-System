@@ -1,0 +1,59 @@
+﻿@page "/inmates/details"
+@using Microsoft.EntityFrameworkCore
+@using DataAccess
+@inject IDbContextFactory<SengWeb.Data.SengWebContext> DbFactory
+@inject NavigationManager NavigationManager
+
+
+<PageTitle>Details</PageTitle>
+
+<h1>Details</h1>
+
+<div>
+    <h2>INMATE</h2>
+    <hr />
+    @if (inmate is null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else {
+        <dl class="row">
+            <dt class="col-sm-2">Full_Name</dt>
+            <dd class="col-sm-10">@inmate.Full_Name</dd>
+            <dt class="col-sm-2">Date_of_Birth</dt>
+            <dd class="col-sm-10">@inmate.Date_of_Birth</dd>
+            <dt class="col-sm-2">Admission_Date</dt>
+            <dd class="col-sm-10">@inmate.Admission_Date</dd>
+            <dt class="col-sm-2">Status</dt>
+            <dd class="col-sm-10">@inmate.Status</dd>
+            <dt class="col-sm-2">Security_Level</dt>
+            <dd class="col-sm-10">@inmate.Security_Level</dd>
+            <dt class="col-sm-2">Age</dt>
+            <dd class="col-sm-10">@inmate.Age</dd>
+            <dt class="col-sm-2">Cell_ID</dt>
+            <dd class="col-sm-10">@inmate.Cell_ID</dd>
+        </dl>
+        <div>
+            <a href="@($"/inmates/edit?inmate_id={inmate.Inmate_ID}")">Edit</a> |
+            <a href="@($"/inmates")">Back to List</a>
+        </div>
+    }
+</div>
+
+@code {
+    private INMATE? inmate;
+
+    [SupplyParameterFromQuery]
+    private int Inmate_ID { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        inmate = await context.INMATE.FirstOrDefaultAsync(m => m.Inmate_ID == Inmate_ID);
+
+        if (inmate is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+}

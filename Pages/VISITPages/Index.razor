@@ -1,0 +1,39 @@
+﻿@page "/visits"
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using DataAccess
+@using SengWeb.Data
+@implements IAsyncDisposable
+@inject IDbContextFactory<SengWeb.Data.SengWebContext> DbFactory
+
+
+<PageTitle>Index</PageTitle>
+
+<h1>Index</h1>
+
+<p>
+    <a href="visits/create">Create New</a>
+</p>
+
+<QuickGrid Class="table" Items="context.VISIT">
+    <PropertyColumn Property="visit => visit.Visit_Date" />
+    <PropertyColumn Property="visit => visit.Inmate_ID" />
+    <PropertyColumn Property="visit => visit.Visitor_ID" />
+
+    <TemplateColumn Context="visit">
+        <a href="@($"visits/edit?visit_id={visit.Visit_ID}")">Edit</a> |
+        <a href="@($"visits/details?visit_id={visit.Visit_ID}")">Details</a> |
+        <a href="@($"visits/delete?visit_id={visit.Visit_ID}")">Delete</a>
+    </TemplateColumn>
+</QuickGrid>
+
+@code {
+    private SengWebContext context = default!;
+
+    protected override void OnInitialized()
+    {
+        context = DbFactory.CreateDbContext();
+    }
+
+    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+}

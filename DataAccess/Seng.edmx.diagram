@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="19d8a42aff5f4311b81e10d7c531ce31" Name="Diagram1">
+        <EntityTypeShape EntityType="PrisonManagementDataBaseModel.CELL" Width="1.5" PointX="3" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="PrisonManagementDataBaseModel.DAVALAR" Width="1.5" PointX="7.5" PointY="4.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="PrisonManagementDataBaseModel.DISIPLIN_RECORDS" Width="1.5" PointX="7.5" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="PrisonManagementDataBaseModel.EQUIPMENT" Width="1.5" PointX="3" PointY="11" IsExpanded="true" />
+        <EntityTypeShape EntityType="PrisonManagementDataBaseModel.INMATE" Width="1.5" PointX="5.25" PointY="5.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PrisonManagementDataBaseModel.STAFF" Width="1.5" PointX="0.75" PointY="7.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PrisonManagementDataBaseModel.TRANSFER_RECORDS" Width="1.5" PointX="10.5" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PrisonManagementDataBaseModel.VISITOR" Width="1.5" PointX="8.25" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="PrisonManagementDataBaseModel.VISIT" Width="1.5" PointX="10.5" PointY="3.25" IsExpanded="true" />
+        <AssociationConnector Association="PrisonManagementDataBaseModel.FK__CELL__Staff_ID__4E88ABD4" ManuallyRouted="false" />
+        <AssociationConnector Association="PrisonManagementDataBaseModel.FK__INMATE__Cell_ID__5165187F" ManuallyRouted="false" />
+        <AssociationConnector Association="PrisonManagementDataBaseModel.FK__TRANSFER___Targe__5AEE82B9" ManuallyRouted="false" />
+        <AssociationConnector Association="PrisonManagementDataBaseModel.FK__DAVALAR__Inmate___571DF1D5" ManuallyRouted="false" />
+        <AssociationConnector Association="PrisonManagementDataBaseModel.FK__DISIPLIN___Inmat__5441852A" ManuallyRouted="false" />
+        <AssociationConnector Association="PrisonManagementDataBaseModel.FK__EQUIPMENT__Staff__6383C8BA" ManuallyRouted="false" />
+        <AssociationConnector Association="PrisonManagementDataBaseModel.FK__TRANSFER___Inmat__59FA5E80" ManuallyRouted="false" />
+        <AssociationConnector Association="PrisonManagementDataBaseModel.FK__VISITS__Inmate_I__5EBF139D" ManuallyRouted="false" />
+        <AssociationConnector Association="PrisonManagementDataBaseModel.FK__VISITS__Visitor___5FB337D6" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

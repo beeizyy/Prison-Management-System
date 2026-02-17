@@ -1,0 +1,100 @@
+﻿@page "/staff/edit"
+@using Microsoft.EntityFrameworkCore
+@using DataAccess
+@inject IDbContextFactory<SengWeb.Data.SengWebContext> DbFactory
+@inject NavigationManager NavigationManager
+
+
+<PageTitle>Edit</PageTitle>
+
+<h1>Edit</h1>
+
+<h2>STAFF</h2>
+<hr />
+@if (STAFF is null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-4">
+            <EditForm method="post" Model="STAFF" OnValidSubmit="UpdateSTAFF" FormName="edit" Enhance>
+                <DataAnnotationsValidator />
+                <ValidationSummary role="alert"/>
+                <input type="hidden" name="STAFF.Staff_ID" value="@STAFF.Staff_ID" />
+                <div class="mb-3">
+                    <label for="full_name" class="form-label">Full_Name:</label>
+                    <InputText id="full_name" @bind-Value="STAFF.Full_Name" class="form-control" />
+                    <ValidationMessage For="() => STAFF.Full_Name" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="role" class="form-label">Role:</label>
+                    <InputText id="role" @bind-Value="STAFF.Role" class="form-control" />
+                    <ValidationMessage For="() => STAFF.Role" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="hire_date" class="form-label">Hire_Date:</label>
+                    <InputDate id="hire_date" @bind-Value="STAFF.Hire_Date" class="form-control" />
+                    <ValidationMessage For="() => STAFF.Hire_Date" class="text-danger" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </EditForm>
+        </div>
+    </div>
+}
+
+<div>
+    <a href="/staff">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    private int Staff_ID { get; set; }
+
+    [SupplyParameterFromForm]
+    private STAFF? STAFF { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        STAFF ??= await context.STAFF.FirstOrDefaultAsync(m => m.Staff_ID == Staff_ID);
+
+        if (STAFF is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+
+    // To protect from overposting attacks, enable the specific properties you want to bind to.
+    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task UpdateSTAFF()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Attach(STAFF!).State = EntityState.Modified;
+
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!STAFFExists(STAFF!.Staff_ID))
+            {
+                NavigationManager.NotFound();
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        NavigationManager.NavigateTo("/staff");
+    }
+
+    private bool STAFFExists(int staff_id)
+    {
+        using var context = DbFactory.CreateDbContext();
+        return context.STAFF.Any(e => e.Staff_ID == staff_id);
+    }
+}

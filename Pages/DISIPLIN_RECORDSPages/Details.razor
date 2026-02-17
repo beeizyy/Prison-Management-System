@@ -1,0 +1,55 @@
+﻿@page "/disiplin_records/details"
+@using Microsoft.EntityFrameworkCore
+@using DataAccess
+@inject IDbContextFactory<SengWeb.Data.SengWebContext> DbFactory
+@inject NavigationManager NavigationManager
+
+
+<PageTitle>Details</PageTitle>
+
+<h1>Details</h1>
+
+<div>
+    <h2>DISIPLIN_RECORDS</h2>
+    <hr />
+    @if (disiplin_records is null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else {
+        <dl class="row">
+            <dt class="col-sm-2">Violation_Type</dt>
+            <dd class="col-sm-10">@disiplin_records.Violation_Type</dd>
+            <dt class="col-sm-2">Violation_Date</dt>
+            <dd class="col-sm-10">@disiplin_records.Violation_Date</dd>
+            <dt class="col-sm-2">Sanction</dt>
+            <dd class="col-sm-10">@disiplin_records.Sanction</dd>
+            <dt class="col-sm-2">Location</dt>
+            <dd class="col-sm-10">@disiplin_records.Location</dd>
+            <dt class="col-sm-2">Inmate_ID</dt>
+            <dd class="col-sm-10">@disiplin_records.Inmate_ID</dd>
+        </dl>
+        <div>
+            <a href="@($"/disiplin_records/edit?record_id={disiplin_records.Record_ID}")">Edit</a> |
+            <a href="@($"/disiplin_records")">Back to List</a>
+        </div>
+    }
+</div>
+
+@code {
+    private DISIPLIN_RECORDS? disiplin_records;
+
+    [SupplyParameterFromQuery]
+    private int Record_ID { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        disiplin_records = await context.DISIPLIN_RECORDS.FirstOrDefaultAsync(m => m.Record_ID == Record_ID);
+
+        if (disiplin_records is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+}

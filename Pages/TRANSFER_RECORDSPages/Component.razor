@@ -1,0 +1,24 @@
+@page "/transfer_records/create"
+@using Microsoft.EntityFrameworkCore
+@using DataAccess
+@* HATAYI ÇÖZEN ASIL SATIR BURASI *@
+@inject NavigationManager NavManager
+@inject IDbContextFactory<SengWeb.Data.SengWebContext> DbFactory
+
+@code {
+    [SupplyParameterFromForm]
+    private TRANSFER_RECORDS TRANSFER_RECORDS { get; set; } = default!;
+
+    protected override void OnInitialized() => TRANSFER_RECORDS ??= new();
+
+    private async Task AddTRANSFER_RECORDS()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.TRANSFER_RECORDS.Add(TRANSFER_RECORDS);
+        await context.SaveChangesAsync();
+
+        // HATA: NavigationManager.NavigateTo (Yanlış - Statik kullanım)
+        // DOĞRU: NavManager.NavigateTo (Doğru - Enjekte edilen nesne kullanımı)
+        NavManager.NavigateTo("/transfer_records");
+    }
+}
